@@ -154,9 +154,7 @@ class Module(nn.Module):
         return _extract_named_priors(module=self, memo=None, prefix="")
 
     def named_variational_parameters(self):
-        for name, param in self.named_parameters():
-            if "variational_" in name:
-                yield name, param
+        pass
 
     def register_added_loss_term(self, name):
         self._added_loss_terms[name] = None
