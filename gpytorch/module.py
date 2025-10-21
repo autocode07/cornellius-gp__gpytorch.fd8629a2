@@ -117,10 +117,6 @@ class Module(nn.Module):
             prior_name = "_".join([name, "prior"])
             if prior_name in self._priors:
                 prior, closure, _ = self._priors[prior_name]
-                try:
-                    prior._validate_sample(closure())
-                except ValueError as e:
-                    raise ValueError("Invalid input value for prior {}. Error:\n{}".format(prior_name, e))
 
         return self
 
