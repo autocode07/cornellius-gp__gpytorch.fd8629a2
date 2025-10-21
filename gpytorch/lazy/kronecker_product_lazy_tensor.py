@@ -51,7 +51,7 @@ def _t_matmul(lazy_tensors, rhs):
     return res
 
 
-class KroneckerProductLazyTensor(LazyTensor):
+class KroneckerProductLazyTensor():
     def __init__(self, *lazy_tensors):
         if not all(isinstance(lazy_tensor, LazyTensor) for lazy_tensor in lazy_tensors):
             raise RuntimeError("KroneckerProductLazyTensor is intended to wrap lazy tensors.")

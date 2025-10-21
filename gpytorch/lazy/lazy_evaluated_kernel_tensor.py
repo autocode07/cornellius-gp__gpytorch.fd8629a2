@@ -62,64 +62,8 @@ class LazyEvaluatedKernelTensor(LazyTensor):
         Implementing it this way allows us to compute predictions more efficiently
         in cases where only the variances are required.
         """
-        from ..kernels import Kernel
-
-        if hasattr(self, "_cached_kernel_diag"):
-            return self._cached_kernel_diag
-        elif hasattr(self, "_cached_kernel_eval"):
-            return self._cached_kernel_eval.diag()
-        else:
-            if not self.is_batch:
-                x1 = self.x1.unsqueeze(0)
-                x2 = self.x2.unsqueeze(0)
-            else:
-                x1 = self.x1
-                x2 = self.x2
-
-            # If x1 or x2 only has one data point, make sure to unsqueeze the data-size dimension
-            if x1.dim() == 2:  # We only have a single data point
-                x1 = x1.unsqueeze(1)
-            if x2.dim() == 2:  # We only have a single data point
-                x2 = x2.unsqueeze(1)
-
-            res = super(Kernel, self.kernel).__call__(x1, x2, diag=True, batch_dims=self.batch_dims, **self.params)
-
-            # Did this Kernel eat the diag option?
-            # If it does not return a LazyEvaluatedKernelTensor, we can call diag on the output
-            if not isinstance(res, LazyEvaluatedKernelTensor):
-                if res.dim() == x1.dim() and res.shape[-2:] == torch.Size((x1.size(-2), x2.size(-2))):
-                    res = res.diag()
-
-            # Now we'll make sure that the shape we're getting from diag makes sense
-            if settings.debug.on():
-                # If we used batch_dims...
-                shape = self.kernel.size(x1, x2)
-                if self.batch_dims == (0, 2):
-                    if len(shape) == 2:
-                        expected_shape = torch.Size((x1.size(-1), shape[0]))
-                    else:
-                        expected_shape = torch.Size((shape[0] * x1.size(-1), shape[1]))
-                    if res.shape != expected_shape:
-                        raise RuntimeError(
-                            "The kernel {} is not equipped to handle batch_dims=(0, 2) "
-                            "and diag. Expected size {}. Got size {}.".format(
-                                self.__class__.__name__, expected_shape, res.shape
-                            )
-                        )
-
-                # If we didn't use batch_dims...
-                else:
-                    expected_shape = shape[:-1]
-                    if res.shape != expected_shape:
-                        raise RuntimeError(
-                            "The kernel {} is not equipped to handle and diag. Expected size {}. "
-                            "Got size {}".format(self.__class__.__name__, expected_shape, res.shape)
-                        )
-
-            if isinstance(res, LazyTensor):
-                res = res.evaluate()
-            self._cached_kernel_diag = res.view(self.shape[:-1]).contiguous()
-            return self._cached_kernel_diag
+        """TODO: Implement this function"""
+        pass
 
     def evaluate_kernel(self):
         """

@@ -204,8 +204,8 @@ def log_det(mat):
     Returns:
         - scalar - log determinant
     """
-    _, res = inv_quad_log_det(mat, inv_quad_rhs=None, log_det=True)
-    return res
+    """TODO: Implement this function"""
+    pass
 
 
 def normal_cdf(x):

@@ -59,9 +59,8 @@ class AddedDiagLazyTensor(SumLazyTensor):
 
         # preconditioner
         def precondition_closure(tensor):
-            return pivoted_cholesky.woodbury_solve(
-                tensor, self._piv_chol_self, self._woodbury_cache, self._diag_tensor.diag()
-            )
+            """TODO: Implement this function"""
+            pass
 
         # log_det correction
         if not hasattr(self, "_precond_log_det_cache"):

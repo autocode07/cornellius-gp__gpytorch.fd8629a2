@@ -55,7 +55,5 @@ class ToeplitzLazyTensor(LazyTensor):
         """
         Gets the diagonal of the Toeplitz matrix wrapped by this object.
         """
-        diag_term = self.column.select(-1, 0)
-        if self.column.ndimension() > 1:
-            diag_term = diag_term.unsqueeze(-1)
-        return diag_term.expand(*self.column.size())
+        """TODO: Implement this function"""
+        pass

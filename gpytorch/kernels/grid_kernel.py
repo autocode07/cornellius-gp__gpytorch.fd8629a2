@@ -30,13 +30,10 @@ class GridKernel(Kernel):
         http://www.cs.cmu.edu/~andrewgw/manet.pdf
     """
 
-    def __init__(self, base_kernel, grid, interpolation_mode=False, active_dims=None):
-        super(GridKernel, self).__init__(active_dims=active_dims)
-        self.interpolation_mode = interpolation_mode
-        self.base_kernel = base_kernel
-        self.register_buffer("grid", grid)
-        if not self.interpolation_mode:
-            self.register_buffer("full_grid", create_data_from_grid(grid))
+    def __init__(self, base_kernel, grid, interpolation_mode=False, active_dims
+        =None):
+        """TODO: Implement this function"""
+        pass
 
     def train(self, mode=True):
         if hasattr(self, "_cached_kernel_mat"):

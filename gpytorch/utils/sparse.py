@@ -84,34 +84,8 @@ def bdsmm(sparse, dense):
     """
     Batch dense-sparse matrix multiply
     """
-    if sparse.ndimension() > 2:
-        batch_size, num_rows, num_cols = sparse.size()
-        batch_assignment = sparse._indices()[0]
-        indices = sparse._indices()[1:].clone()
-        indices[0].add_(num_rows, batch_assignment)
-        indices[1].add_(num_cols, batch_assignment)
-        sparse_2d = torch.sparse_coo_tensor(
-            indices,
-            sparse._values(),
-            torch.Size((batch_size * num_rows, batch_size * num_cols)),
-            dtype=sparse._values().dtype,
-            device=sparse._values().device,
-        )
-
-        if dense.size(0) == 1:
-            dense = dense.repeat(batch_size, 1, 1)
-        dense_2d = dense.contiguous().view(batch_size * num_cols, -1)
-        res = torch.dsmm(sparse_2d, dense_2d)
-        res = res.view(batch_size, num_rows, -1)
-        return res
-    elif dense.ndimension() == 3:
-        batch_size, _, num_cols = dense.size()
-        res = torch.dsmm(sparse, dense.transpose(0, 1).contiguous().view(-1, batch_size * num_cols))
-        res = res.view(-1, batch_size, num_cols)
-        res = res.transpose(0, 1).contiguous()
-        return res
-    else:
-        return torch.dsmm(sparse, dense)
+    """TODO: Implement this function"""
+    pass
 
 
 def sparse_eye(size):

@@ -136,9 +136,8 @@ class ConstantMulLazyTensor(LazyTensor):
         return res * self._constant_as(res)
 
     def diag(self):
-        res = self.base_lazy_tensor.diag()
-        res = res * self._constant_as(res)
-        return res
+        """TODO: Implement this function"""
+        pass
 
     def __getitem__(self, i):
         constant = self.constant
